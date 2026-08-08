@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ballballyou-dpickleball"
+version = "1.0.0"
+description = "BallBallYou's championship dPickleBall training and inference code"
+readme = "README.md"
+requires-python = "==3.10.*"
+license = "MIT AND Apache-2.0"
+license-files = ["LICENSE", "NOTICE.md", "LICENSES/*.txt"]
+authors = [
+  { name = "BallBallYou" },
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "numpy==1.23.5",
+  "Pillow>=10,<13",
+  "torch==2.12.1",
+]
+
+[project.optional-dependencies]
+tools = [
+  "matplotlib>=3.7,<4",
+  "opencv-python==4.7.0.72",
+  "pynput==1.8.1",
+]
+unity = [
+  "mlagents @ git+https://github.com/dPickleball/dpickleball-ml-agents.git@633eaf744efbb4b95de03b75315c39ba796e1a7d#subdirectory=ml-agents",
+  "mlagents-envs @ git+https://github.com/dPickleball/dpickleball-ml-agents.git@633eaf744efbb4b95de03b75315c39ba796e1a7d#subdirectory=ml-agents-envs",
+]
+
+[project.urls]
+Homepage = "https://dpickleball.github.io/"
+"Upstream environment" = "https://github.com/dPickleball/dPickleBallEnv"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["Final_Project*"]
+exclude = ["Final_Project.outputs*"]

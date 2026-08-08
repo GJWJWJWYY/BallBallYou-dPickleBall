@@ -1,0 +1,11 @@
+name: dpickleball
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10.12
+  - pip
+  - git
+  - pip:
+      # Installs the pinned runtime, optional visualization/manual-control tools,
+      # and both ML-Agents packages at the exact dPickleBall fork commit.
+      - -e .[tools,unity]
